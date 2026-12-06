@@ -21,6 +21,11 @@
   </div>
 </header>
 
+<div id="server-status-banner" class="server-banner" role="status" aria-live="polite" hidden>
+  <span class="server-banner-dot" aria-hidden="true"></span>
+  <span id="server-status-text">Connecting to inference server…</span>
+</div>
+
 <main class="layout">
 
   <!-- FORM PANEL (Cleaned to only the 6 core relevant features) -->
@@ -166,6 +171,16 @@
         </div>
         <p class="score-band" id="score-band">—</p>
         <p class="score-context" id="score-context"></p>
+        <div class="crisis-panel" id="crisis-panel" role="alert" hidden>
+          <p class="crisis-title">Immediate Support Available (24×7)</p>
+          <p class="crisis-copy">Your score indicates you may be experiencing significant distress. You are not alone—please reach out:</p>
+          <ul class="crisis-list">
+            <li><strong>India (Tele-MANAS):</strong> 14416 / 1800 891 4416</li>
+            <li><strong>India (KIRAN):</strong> 1800-599-0019</li>
+            <li><strong>India (Vandrevala):</strong> +91 9999 666 555</li>
+            <li><strong>USA (Lifeline):</strong> Call or Text 988</li>
+          </ul>
+        </div>
         <button type="button" class="reset-btn" id="reset-btn">Run another read</button>
       </div>
 
@@ -184,6 +199,7 @@
   <p>Built for informational purposes only (B.Tech Minor Project, Poornima University) — this is not a clinical assessment. If you're struggling, free 24x7 help is available (Tele-MANAS: <strong>14416</strong>).</p>
 </footer>
 
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > **Academic Context:** B.Tech Minor Project — Department of Computer Science & Engineering, Poornima University, Jaipur.  
+> **Team:** Amajad Manihar (`2023/14791`) & Ajit Kumar (`2023/16409`) | **Guide:** Dr. Vipin Khattri  
 > **Status:** Production-Ready, Decoupled Full-Stack Architecture.
 
 ---
@@ -72,8 +73,8 @@ Models were evaluated on a dedicated 30% held-out test split ($N=1,500$) after 5
 
 | Model | Test $R^2$ Score | Mean CV $R^2$ | Mean Absolute Error (MAE) | Root Mean Squared Error (RMSE) |
 |---|---|---|---|---|
-| **Linear Regression (Baseline)** | 0.7786 | 0.8361 | 5.6245 | 7.8212 |
-| **Random Forest (Tuned with RandomizedSearchCV)** | **0.8545** | **0.8585** | **4.8635** | **6.3409** |
+| **Linear Regression (Baseline)** | 0.7234 | 0.7742 | 6.6183 | 8.7847 |
+| **Random Forest (Tuned with RandomizedSearchCV)** | **0.8594** | **0.8571** | **4.8760** | **6.2622** |
 
 *The pipeline automatically persists and serves the highest-performing model (Random Forest).*
 
@@ -191,8 +192,8 @@ mental-health-score-predictor/
 │   └── metadata.json
 ├── frontend/
 │   ├── index.html
-│   ├── styles.css
-│   ├── app.js
+│   ├── style.css
+│   ├── script.js
 │   └── config.js
 ├── docs/
 │   ├── ARCHITECTURE.md

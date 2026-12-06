@@ -68,10 +68,10 @@ The model serves as an educational and informational self-screening web applicat
 
 | Metric | Baseline (Linear Regression) | Tuned Random Forest (Selected Best) |
 |---|---|---|
-| **Test $R^2$ (Coefficient of Determination)** | 0.7786 | **0.8545** |
-| **5-Fold CV $R^2$ (Mean)** | 0.8361 | **0.8585** |
-| **Test Mean Absolute Error (MAE)** | 5.6245 | **4.8635** |
-| **Test Root Mean Squared Error (RMSE)** | 7.8212 | **6.3409** |
+| **Test $R^2$ (Coefficient of Determination)** | 0.7234 | **0.8594** |
+| **5-Fold CV $R^2$ (Mean)** | 0.7742 | **0.8571** |
+| **Test Mean Absolute Error (MAE)** | 6.6183 | **4.8760** |
+| **Test Root Mean Squared Error (RMSE)** | 8.7847 | **6.2622** |
 
 ---
 

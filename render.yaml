@@ -11,17 +11,11 @@ services:
       - key: PYTHON_VERSION
         value: "3.11.0"
       - key: ALLOWED_ORIGINS
-        # Set this to your static site URL after deployment, e.g.:
-        # value: https://mhsp-frontend.onrender.com
-        value: "*"
+        value: "https://mhsp-frontend.onrender.com"
       - key: RATE_LIMIT
         value: "30/minute"
     # Render free tier auto-sleeps after 15 min inactivity → cold starts ~30s
     autoDeploy: true
-    disk:
-      name: models-disk
-      mountPath: /models
-      sizeGB: 1
 
   # ── Static Site (Frontend) ───────────────────────────────────────────────
   - type: web

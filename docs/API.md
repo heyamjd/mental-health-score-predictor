@@ -133,16 +133,16 @@ Returns training metrics, cross-validation scores, and configuration details.
   "model_type": "Random Forest Regressor",
   "pipeline_version": "1.0.0",
   "metrics": {
-    "r2": 0.8545,
-    "mae": 4.8635,
-    "rmse": 6.3409,
-    "cv_r2_mean": 0.8585
+    "r2": 0.8594,
+    "mae": 4.8760,
+    "rmse": 6.2622,
+    "cv_r2_mean": 0.8571
   },
   "baseline_metrics": {
     "linear_regression": {
-      "r2": 0.7786,
-      "mae": 5.6245,
-      "rmse": 7.8212
+      "r2": 0.7234,
+      "mae": 6.6183,
+      "rmse": 8.7847
     }
   },
   "training_sample_count": 3244,

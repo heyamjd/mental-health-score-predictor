@@ -84,8 +84,12 @@ class ClipTransformer(BaseEstimator, TransformerMixin):
 # ---------------------------------------------------------------------------
 
 def _log1p(X: np.ndarray) -> np.ndarray:
-    """Apply log(1 + x) element-wise. Safe because ClipTransformer ensures x >= 0."""
-    return np.log1p(X)
+    """Apply log(1 + x) only to right-skewed Physical_Activity_Hours (col 0).
+    Safe because ClipTransformer ensures x >= 0.
+    """
+    X_out = np.array(X, dtype=float).copy()
+    X_out[:, 0] = np.log1p(X_out[:, 0])
+    return X_out
 
 
 log1p_transformer = FunctionTransformer(

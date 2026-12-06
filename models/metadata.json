@@ -1,6 +1,6 @@
 {
   "model_name": "Random Forest",
-  "training_date": "2026-09-29T15:28:50.855612+00:00",
+  "training_date": "2026-12-04T05:19:48.980511+00:00",
   "sklearn_version": "1.9.1",
   "features": [
     "Physical_Activity_Hours",
@@ -36,9 +36,8 @@
     "High"
   ],
   "nominal_features": [
-    "Physical_Activity_Hours",
-    "Sleep_Hours",
-    "Screen_Time_Hours"
+    "Country",
+    "Platform"
   ],
   "allowed_countries": [
     "India",
@@ -102,10 +101,10 @@
     "Seek Support": "Your responses suggest you may be going through a tough time. Please reach out to a mental health professional or a helpline listed below."
   },
   "metrics": {
-    "r2": 0.8545,
-    "mae": 4.8635,
-    "rmse": 6.3409,
-    "cv_r2": 0.858479044291669
+    "r2": 0.8594,
+    "mae": 4.876,
+    "rmse": 6.2622,
+    "cv_r2": 0.8571164787538589
   },
   "is_synthetic_data": true,
   "data_warning": "\u26a0\ufe0f  Trained on SYNTHETIC data. Results are for demonstration only. Replace data/raw/mental_health_data.csv with a real dataset and run `make train`."

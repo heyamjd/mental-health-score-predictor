@@ -45,7 +45,7 @@
 
 ### Q8: How does the system handle Render free-tier cold starts?
 > **Answer:**  
-> Free tier containers on Render sleep after 15 minutes of inactivity. When a user opens the frontend, `app.js` issues a non-blocking `GET /health` probe. If the server is spinning up, the UI displays an animated *"Connecting to server..."* alert banner and employs an exponential-backoff retry loop. Once `/health` responds with `200 OK`, the banner clears and the form enables smoothly.
+> Free tier containers on Render sleep after 15 minutes of inactivity. When a user opens the frontend, `script.js` issues a non-blocking `GET /health` probe. If the server is spinning up, the UI displays an animated *"Connecting to server..."* alert banner and employs a retry loop. Once `/health` responds with `200 OK`, the banner clears smoothly.
 
 ---
 

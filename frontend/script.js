@@ -1,13 +1,19 @@
 (() => {
   "use strict";
 
-  // Connect to mental-health-score-predictor FastAPI backend (port 8000)
-  const API_BASE = "http://127.0.0.1:8000";
+  // Connect to mental-health-score-predictor FastAPI backend via config.js
+  const API_BASE = (typeof CONFIG !== "undefined" && CONFIG.API_BASE_URL)
+    ? CONFIG.API_BASE_URL
+    : "http://127.0.0.1:8000";
 
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");
   const resetBtn = document.getElementById("reset-btn");
   const errorRetryBtn = document.getElementById("error-retry-btn");
+
+  const serverBanner = document.getElementById("server-status-banner");
+  const serverStatusText = document.getElementById("server-status-text");
+  const crisisPanel = document.getElementById("crisis-panel");
 
   const stateIdle = document.getElementById("state-idle");
   const stateLoading = document.getElementById("state-loading");
@@ -170,8 +176,48 @@
       gaugeFill.style.strokeDashoffset = String(offset);
     });
 
+    // Show/hide dynamic crisis intervention panel for Seek Support tier (< 20)
+    if (crisisPanel) {
+      const needsCrisisHelp = clamped < 20 || statusFlag === "Seek Support";
+      crisisPanel.hidden = !needsCrisisHelp;
+    }
+
     showState("result");
   }
+
+  // ---------------------------------------------------------
+  // Non-blocking /health probe for Render cold-start recovery
+  // ---------------------------------------------------------
+  async function checkBackendHealth() {
+    if (!serverBanner || !serverStatusText) return;
+    const retryMs = (typeof CONFIG !== "undefined" && CONFIG.RETRY_INTERVAL_MS) || 3000;
+    const maxRetries = (typeof CONFIG !== "undefined" && CONFIG.MAX_RETRIES) || 20;
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        const res = await fetch(`${API_BASE}/health`, { method: "GET" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.model_loaded) {
+            serverBanner.hidden = true;
+            return;
+          }
+        }
+      } catch (_) {
+        // Server still waking up or offline
+      }
+
+      serverBanner.hidden = false;
+      serverStatusText.textContent = attempt === 1
+        ? "Connecting to server (free-tier instances may take ~30s to wake up)…"
+        : `Waking up inference server… (attempt ${attempt}/${maxRetries})`;
+
+      await new Promise((resolve) => setTimeout(resolve, retryMs));
+    }
+
+    serverStatusText.textContent = `Could not reach ${API_BASE}. Please ensure the backend server is running.`;
+  }
+  checkBackendHealth();
 
   function renderError(label, copy) {
     errorCopyEl.textContent = copy;

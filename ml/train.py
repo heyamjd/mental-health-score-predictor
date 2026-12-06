@@ -51,6 +51,7 @@ from ml.config import (
     METADATA_PATH,
     METRICS_PATH,
     N_ITER_SEARCH,
+    NOMINAL_COLS,
     NUMERIC_COLS,
     NUMERIC_RANGES,
     ORDINAL_CATEGORIES,
@@ -256,7 +257,7 @@ def evaluate_and_persist(
         "numeric_ranges":  numeric_ranges_from_data,
         "ordinal_feature": ORDINAL_COL,
         "ordinal_categories": ORDINAL_CATEGORIES,
-        "nominal_features": list(NUMERIC_COLS),   # kept for schema completeness
+        "nominal_features": NOMINAL_COLS,
         "allowed_countries":  ALLOWED_COUNTRIES,
         "allowed_platforms":  ALLOWED_PLATFORMS,
         "score_bands":     SCORE_BANDS,

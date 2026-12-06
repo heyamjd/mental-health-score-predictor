@@ -54,15 +54,15 @@ def compute_score(
     stress_penalty = {"Low": 0, "Medium": 15, "High": 30}[stress]
 
     # Activity contributes positively up to ~3h/day, then plateaus
-    activity_score = min(activity * 8, 25)
+    activity_score = min(activity * 6.0, 18.0)
 
-    # Sleep has an optimal range (7-9h): too little or too much reduces score
-    sleep_score = max(0.0, 25.0 - abs(sleep - 8.0) * 4.0)
+    # Sleep has an optimal range (7-9h); severe sleep deprivation (<5h) causes a steep deficit
+    sleep_score = 20.0 - abs(sleep - 8.0) * 5.5
 
     # Screen time reduces score; heavy users (>8h) get a bigger penalty
-    screen_penalty = min(screen * 2.5, 25)
+    screen_penalty = min(screen * 2.5, 28.0)
 
-    raw = 50 + activity_score + sleep_score - screen_penalty - stress_penalty
+    raw = 55.0 + activity_score + sleep_score - screen_penalty - stress_penalty
     return float(np.clip(raw, 0, 100))
 
 
@@ -78,8 +78,8 @@ def generate() -> pd.DataFrame:
     # Physical activity: right-skewed (most people exercise less)
     activity = rng.exponential(scale=1.5, size=N_ROWS).clip(0, 10)
 
-    # Sleep: roughly normal centred at 7.5h, some people sleep very little
-    sleep = rng.normal(loc=7.5, scale=1.5, size=N_ROWS).clip(2, 12)
+    # Sleep: centred at 7.2h with enough spread to cover low-sleep cases (1-12h)
+    sleep = rng.normal(loc=7.2, scale=1.8, size=N_ROWS).clip(1, 12)
 
     # Screen time: skewed right (heavy users pull mean up)
     screen = rng.lognormal(mean=1.8, sigma=0.6, size=N_ROWS).clip(0, 16)

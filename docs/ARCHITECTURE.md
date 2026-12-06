@@ -31,7 +31,7 @@ graph LR
 ```mermaid
 graph TD
     USER["👤 User"]
-    FE["Frontend\n(index.html / app.js)"]
+    FE["Frontend\n(index.html / script.js)"]
     API["FastAPI Backend\n(main.py)"]
     ML["Sklearn Pipeline\n(pipeline.joblib)"]
     META["Metadata\n(metadata.json)"]
@@ -59,8 +59,8 @@ graph TD
 graph LR
     subgraph Frontend ["Frontend (Static Site)"]
         HTML["index.html"]
-        CSS["styles.css"]
-        JS["app.js"]
+        CSS["style.css"]
+        JS["script.js"]
         CFG2["config.js"]
     end
 
